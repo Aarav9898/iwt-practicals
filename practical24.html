@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison Aurelle – Sign in, choose your scent, shop</title>
+<meta name="claude:search" content="Maison Aurelle is a luxury perfume store built with only HTML and CSS. It has a login page, a preference step to pick woody, aromatic, candy or aquatic scents and men or women, then a shop that filters eight perfumes shown as bottles with gift boxes. Dark plum and champagne look, like a niche fragrance boutique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a0f14;--plum:#2a1620;--bone:#f2ebe0;--mist:#d9cfc4;--gold:#c9a66b;--rose:#8a5a63;--line:rgba(201,166,107,.3);
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif;color-scheme:dark;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--ink:#1a0f14}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font-family:var(--sans);font-weight:300;line-height:1.7}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);padding:14px 34px;font-weight:500;border:1px solid var(--gold);cursor:pointer;font:inherit;font-weight:500;transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--bone);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.logo{font-family:var(--serif);font-size:1.7rem}.logo i{color:var(--gold)}
+
+/* views: login is default, #preferences and #shop show on their links */
+.view{display:none}
+body:not(:has(:target)) #login,#login:target,#preferences:target,#shop:target{display:block}
+.pick{position:absolute;opacity:0;pointer-events:none}
+
+/* login */
+.login{min-height:100vh}
+.login .split{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.login .brand{display:grid;place-content:center;justify-items:center;gap:28px;padding:48px;text-align:center;background:radial-gradient(ellipse at 50% 55%,#5b2d3b,var(--plum) 55%,var(--ink))}
+.login .brand p{color:var(--mist);max-width:340px}
+.login form{display:grid;align-content:center;gap:16px;max-width:420px;width:100%;margin:0 auto;padding:48px 24px}
+.login h1{font-size:2.8rem}
+.login .sub{color:var(--mist);margin-bottom:8px}
+.field label{display:block;font-size:.9rem;margin-bottom:4px;color:var(--mist)}
+.field input{width:100%;background:transparent;border:1px solid var(--line);color:var(--bone);padding:13px 16px;font:inherit}
+.field input:focus{border-color:var(--gold);outline:0}
+.login .btn{text-align:center}
+.login .alt{text-align:center;font-size:.92rem;color:var(--mist)}.login .alt a{color:var(--gold);border-bottom:1px solid var(--gold)}
+
+/* preferences */
+.prefs{min-height:100vh;padding:56px 0 80px;background:radial-gradient(ellipse at 50% 0,#4a2431,var(--ink) 60%)}
+.prefs .wrap{max-width:980px}
+.prefs h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:40px 0 8px}
+.prefs .lead{color:var(--mist);margin-bottom:28px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opt{display:block;cursor:pointer;border:1px solid var(--line);padding:22px 20px;background:rgba(42,22,32,.7);transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--gold)}
+.opt h3{font-size:1.6rem}
+.opt p{font-size:.88rem;color:var(--mist);margin-top:6px;line-height:1.5}
+.dot{display:block;width:34px;height:34px;border-radius:50%;margin-bottom:14px;background:var(--d)}
+body:has(#s-all:checked) [for=s-all],body:has(#s-woody:checked) [for=s-woody],body:has(#s-aromatic:checked) [for=s-aromatic],body:has(#s-candy:checked) [for=s-candy],body:has(#s-aquatic:checked) [for=s-aquatic],
+body:has(#g-all:checked) [for=g-all],body:has(#g-men:checked) [for=g-men],body:has(#g-women:checked) [for=g-women]{border-color:var(--gold);background:rgba(201,166,107,.16)}
+body:has(#s-all:checked) .chip[for=s-all],body:has(#s-woody:checked) .chip[for=s-woody],body:has(#s-aromatic:checked) .chip[for=s-aromatic],body:has(#s-candy:checked) .chip[for=s-candy],body:has(#s-aquatic:checked) .chip[for=s-aquatic],
+body:has(#g-all:checked) .chip[for=g-all],body:has(#g-men:checked) .chip[for=g-men],body:has(#g-women:checked) .chip[for=g-women]{background:var(--gold);color:var(--ink)}
+.prefs .btn{margin-top:40px}
+
+/* shop */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(26,15,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+header nav{display:flex;gap:24px;align-items:center;font-size:.92rem}
+header nav a:hover{color:var(--gold)}
+.cart{border:1px solid var(--gold);padding:5px 16px}
+.shophead{padding:56px 0 24px}
+.shophead h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+.shophead p{color:var(--mist);margin-top:8px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 8px}
+.fgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{cursor:pointer;border:1px solid var(--line);padding:5px 16px;font-size:.9rem;transition:border-color .2s}
+.chip:hover{border-color:var(--gold)}
+body:has(#s-woody:checked) .card:not([data-s=woody]),body:has(#s-aromatic:checked) .card:not([data-s=aromatic]),body:has(#s-candy:checked) .card:not([data-s=candy]),body:has(#s-aquatic:checked) .card:not([data-s=aquatic]),
+body:has(#g-men:checked) .card:not([data-g=men]),body:has(#g-women:checked) .card:not([data-g=women]){display:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;padding:24px 0 96px}
+.card{display:grid;grid-template-columns:1fr 1fr;background:var(--plum);border:1px solid var(--line)}
+.stage{position:relative;min-height:340px;background:var(--bg);overflow:hidden}
+.card .info{padding:28px 24px;display:flex;flex-direction:column}
+.kind{font-size:.85rem;color:var(--gold)}
+.card h3{font-size:1.9rem;margin:2px 0 10px}
+.card .desc{color:var(--mist);font-size:.94rem}
+.notes{margin-top:14px;font-size:.86rem;color:var(--mist);line-height:1.6}
+.notes b{display:block;font-weight:500;color:var(--bone)}
+.buy{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center}
+.price{font-family:var(--serif);font-size:1.6rem;color:var(--gold)}
+.buy a{border-bottom:1px solid var(--gold);font-size:.92rem}
+
+/* gift box + bottle */
+.box{position:absolute;left:9%;bottom:12%;width:50%;height:62%;background:linear-gradient(110deg,var(--bx),color-mix(in srgb,var(--bx) 70%,#000));border:1px solid rgba(201,166,107,.6);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.box::before{content:"";position:absolute;left:0;right:0;top:0;height:14%;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent);border-bottom:1px solid rgba(201,166,107,.6)}
+.box::after{content:"MA";position:absolute;left:50%;bottom:16%;transform:translateX(-50%);font-family:var(--serif);font-size:1.5rem;letter-spacing:.12em;color:var(--gold);border:1px solid var(--gold);padding:0 10px;line-height:1.6}
+.bottle{--c:#c9a66b;position:absolute;right:10%;bottom:12%;width:var(--w,84px);height:var(--h,170px);filter:drop-shadow(0 16px 20px rgba(0,0,0,.55))}
+.cap{position:absolute;left:50%;top:0;width:var(--cw,30%);height:17%;transform:translateX(-50%);background:linear-gradient(90deg,#8f7240,#e4c98f 45%,#8f7240);border-radius:3px 3px 1px 1px}
+.neck{position:absolute;left:50%;top:16%;width:14%;height:8%;transform:translateX(-50%);background:linear-gradient(90deg,#a98d57,#e4c98f,#a98d57)}
+.glass{position:absolute;left:0;right:0;top:23%;bottom:0;border-radius:var(--r,8px 8px 14px 14px);border:1px solid rgba(255,255,255,.4);background:linear-gradient(100deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 40%,rgba(255,255,255,.12));overflow:hidden}
+.glass::before{content:"";position:absolute;left:5%;right:5%;bottom:4%;height:78%;border-radius:inherit;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c))}
+.glass::after{content:"";position:absolute;left:12%;top:8%;width:9%;height:80%;border-radius:20px;background:rgba(255,255,255,.38)}
+.lbl{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);z-index:2;width:62%;padding:5px 0;text-align:center;background:var(--bone);color:var(--ink);font-family:var(--serif);font-size:.72rem;line-height:1.1;font-weight:600}
+.tall{--w:70px;--h:200px;--cw:36%;--r:4px}
+.round{--w:100px;--h:160px;--r:48% 48% 16% 16%/24% 24% 10% 10%}
+.sq{--w:92px;--h:150px;--r:3px}
+.wide{--w:110px;--h:140px;--r:12px}
+
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mist);font-size:.9rem;text-align:center}
+
+@media (max-width:980px){
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .login .split{grid-template-columns:1fr}
+  .login .brand{padding:36px 24px}
+  .opts{grid-template-columns:1fr 1fr}
+  .opts.three{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .card{grid-template-columns:1fr}
+  .stage{min-height:300px}
+  header nav a:not(.cart){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<input class="pick" type="radio" name="s" id="s-all" checked><input class="pick" type="radio" name="s" id="s-woody"><input class="pick" type="radio" name="s" id="s-aromatic"><input class="pick" type="radio" name="s" id="s-candy"><input class="pick" type="radio" name="s" id="s-aquatic">
+<input class="pick" type="radio" name="g" id="g-all" checked><input class="pick" type="radio" name="g" id="g-men"><input class="pick" type="radio" name="g" id="g-women">
+
+<!-- LOGIN -->
+<main class="view login" id="login">
+  <div class="split">
+    <div class="brand">
+      <span class="logo">Maison <i>Aurelle</i></span>
+      <div class="stage" style="position:relative;width:260px;height:240px;background:none;min-height:0">
+        <div class="box" style="--bx:#4a2431"></div>
+        <div class="bottle" style="--c:#b8782f;--w:90px;--h:190px"><div class="cap"></div><div class="neck"></div><div class="glass"></div><div class="lbl">Nuit<br>d’Ambre</div></div>
+      </div>
+      <p>Eaux de parfum from Grasse, aged ninety days and sent in a gift box.</p>
+    </div>
+    <form onsubmit="return false">
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to see perfumes picked for you.</p>
+      <div class="field"><label for="em">Email</label><input id="em" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="pw">Password</label><input id="pw" type="password" placeholder="Your password"></div>
+      <a class="btn" href="#preferences">Sign in</a>
+      <a class="btn ghost" href="#shop" style="text-align:center">Continue as guest</a>
+      <p class="alt">New here? <a href="#preferences">Create an account</a></p>
+    </form>
+  </div>
+</main>
+
+<!-- PREFERENCES -->
+<main class="view prefs" id="preferences">
+  <div class="wrap">
+    <a class="logo" href="#login">Maison <i>Aurelle</i></a>
+    <h2>Which scent do you prefer?</h2>
+    <p class="lead">Pick one family. You can change it later in the shop.</p>
+    <div class="opts">
+      <label class="opt" for="s-woody"><span class="dot" style="--d:#8a5a3a"></span><h3>Woody</h3><p>Cedar, sandalwood and vetiver. Warm and grounded.</p></label>
+      <label class="opt" for="s-aromatic"><span class="dot" style="--d:#7a9a6a"></span><h3>Aromatic</h3><p>Lavender, sage and herbs. Clean and crisp.</p></label>
+      <label class="opt" for="s-candy"><span class="dot" style="--d:#d9a0b4"></span><h3>Candy</h3><p>Sugar, praline and vanilla. Sweet and playful.</p></label>
+      <label class="opt" for="s-aquatic"><span class="dot" style="--d:#7fb4cc"></span><h3>Aquatic</h3><p>Sea salt and fresh water notes. Light and airy.</p></label>
+    </div>
+    <h2>Who is it for?</h2>
+    <div class="opts three">
+      <label class="opt" for="g-men"><h3>For men</h3><p>Deeper, structured compositions.</p></label>
+      <label class="opt" for="g-women"><h3>For women</h3><p>Softer, rounder compositions.</p></label>
+      <label class="opt" for="g-all"><h3>Show everything</h3><p>No preference, browse all eight.</p></label>
+    </div>
+    <a class="btn" href="#shop">Show my perfumes</a>
+  </div>
+</main>
+
+<!-- SHOP -->
+<div class="view" id="shop">
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#login">Maison <i>Aurelle</i></a>
+      <nav><a href="#preferences">Change preferences</a><a href="#login">Sign in</a><a class="cart" href="#shop">Cart (0)</a></nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="shophead">
+      <h2>Your perfumes</h2>
+      <p>50 ml eau de parfum, each in its own gift box with a free 2 ml sample.</p>
+      <div class="filters">
+        <div class="fgroup"><label class="chip" for="s-all">All scents</label><label class="chip" for="s-woody">Woody</label><label class="chip" for="s-aromatic">Aromatic</label><label class="chip" for="s-candy">Candy</label><label class="chip" for="s-aquatic">Aquatic</label></div>
+        <div class="fgroup"><label class="chip" for="g-all">Everyone</label><label class="chip" for="g-men">Men</label><label class="chip" for="g-women">Women</label></div>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <article class="card" data-s="woody" data-g="men">
+        <div class="stage" style="--bg:radial-gradient(circle at 50% 60%,#5a3322,#24130f)"><div class="box" style="--bx:#3b2418"></div>
+          <div class="bottle tall" style="--c:#8a5a3a"><div class="cap"></div><div class="neck"></div><div class="glass"></div><div class="lbl">Cèdre<br>Noir</div></div></div>
+        <div class="info"><span class="kind">Woody for men</span><h3>Cèdre Noir</h3>
+          <p class="desc">A dark forest after rain. Smoky cedar opens into spiced wood and settles on a warm, leathery base that lasts all day.</p>
+          <p class="notes"><b>Top</b>Black pepper, bergamot<b>Heart</b>Cedar, cypress<b>Base</b>Leather, tonka</p>
+          <div class="buy"><span class="price">$290</span><a href="#shop">Add to cart</a></div></div>
+      </article>
+
+      <article class="card" data-s="woody" data-g="women">
+        <div class="stage" style="--bg:radial-gradient(circle at 50% 60%,#6a4a3a,#2b1b16)"><div class="box" style="--bx:#8a6a52"></div>
+          <div class="bottle round" style="--c:#d8a672"><div class="cap"></div><div class="neck"></div><div class="glass"></div><div class="lbl">Santal<br>Soie</div></div></div>
+        <div class="info"><span class="kind">Woody for women</span><h3>Santal Soie</h3>
+          <p class="desc">Creamy sandalwood wrapped in silk. Soft, smooth and a little golden, like skin warmed by the sun.</p>
+          <p class="notes"><b>Top</b>Pear, cardamom<b>Heart</b>Sandalwood, iris<b>Base</b>Cashmere wood, musk</p>
+          <div class="buy"><span class="price">$310</span><a href="#shop">Add to cart</a></div></div>
+      </article>
+
+      <article class="card" data-s="aromatic" data-g="men">
+        <div class="stage" style="--bg:radial-gradient(circle at 50% 60%,#3a3a5c,#17172a)"><div class="box" style="--bx:#2a2a4a"></div>
+          <div class="bottle sq" style="--c:#8a7bc4"><div class="cap"></div><div class="neck"></div><div class="glass"></div><div class="lbl">Lavande<br>Royale</div></div></div>
+        <div class="info"><span class="kind">Aromatic for men</span><h3>Lavande Royale</h3>
+          <p class="desc">Lavender from Provence, sharpened with sage and a cool edge of mint. Fresh, tailored and confident.</p>
+          <p class="notes"><b>Top</b>Mint, lemon<b>Heart</b>Lavender, sage<b>Base</b>Oakmoss, amber</p>
+          <div class="buy"><span class="price">$260</span><a href="#shop">Add to cart</a></div></div>
+      </article>
+
+      <article class="card" data-s="aromatic" data-g="women">
+        <div class="stage" style="--bg:radial-gradient(circle at 50% 60%,#3f5a3f,#16241a)"><div class="box" style="--bx:#2f4a35"></div>
+          <div class="bottle wide" style="--c:#9cc08a"><div class="cap"></div><div class="neck"></div><div class="glass"></div><div class="lbl">Sauge<br>Éclat</div></div></div>
+        <div class="info"><span class="kind">Aromatic for women</span><h3>Sauge Éclat</h3>
+          <p class="desc">A garden at sunrise. Green sage and basil with a hint of white tea, light and bright with a soft finish.</p>
+          <p class="notes"><b>Top</b>Basil, grapefruit<b>Heart</b>Sage, white tea<b>Base</b>Cedar, musk</p>
+          <div class="buy"><span class="price">$250</span><a href="#shop">Add to cart</a></div></div>
+      </article>
+
+      <article class="card" data-s="candy" data-g="women">
+        <div class="stage" style="--bg:radial-gradient(circle at 50% 60%,#7a3d58,#2d1522)"><div class="box" style="--bx:#c77a9a"></div>
+          <div class="bottle round" style="--c:#f0a9c4"><div class="cap"></div><div class="neck"></div><div class="glass"></div><div class="lbl">Sucre<br>Velours</div></div></div>
+        <div class="info"><span class="kind">Candy for women</span><h3>Sucre Velours</h3>
+          <p class="desc">Spun sugar and ripe strawberry over creamy vanilla. Sweet, playful and cosy, with a velvet finish.</p>
+          <p class="notes"><b>Top</b>Strawberry, pink pepper<b>Heart</b>Cotton candy, jasmine<b>Base</b>Vanilla, praline</p>
+          <div class="buy"><span class="price">$270</span><a href="#shop">Add to cart</a></div></div>
+      </article>
+
+      <article class="card" data-s="candy" data-g="men">
+        <div class="stage" style="--bg:radial-gradient(circle at 50% 60%,#5a2f24,#1f110d)"><div class="box" style="--bx:#4a2418"></div>
+          <div class="bottle tall" style="--c:#c9783a"><div class="cap"></div><div class="neck"></div><div class="glass"></div><div class="lbl">Praline<br>Noir</div></div></div>
+        <div class="info"><span class="kind">Candy for men</span><h3>Praline Noir</h3>
+          <p class="desc">Toasted hazelnut praline and dark caramel, cut with tobacco leaf so it stays rich without turning too sweet.</p>
+          <p class="notes"><b>Top</b>Cinnamon, orange<b>Heart</b>Praline, caramel<b>Base</b>Tobacco, vanilla</p>
+          <div class="buy"><span class="price">$285</span><a href="#shop">Add to cart</a></div></div>
+      </article>
+
+      <article class="card" data-s="aquatic" data-g="men">
+        <div class="stage" style="--bg:radial-gradient(circle at 50% 60%,#1f4a6a,#0c1a28)"><div class="box" style="--bx:#15324a"></div>
+          <div class="bottle sq" style="--c:#4d9cc9"><div class="cap"></div><div class="neck"></div><div class="glass"></div><div class="lbl">Bleu<br>Marin</div></div></div>
+        <div class="info"><span class="kind">Aquatic for men</span><h3>Bleu Marin</h3>
+          <p class="desc">Cold sea spray on a rocky coast. Salty, mineral and clean, with a driftwood base that glows on the skin.</p>
+          <p class="notes"><b>Top</b>Sea salt, mandarin<b>Heart</b>Marine accord, geranium<b>Base</b>Driftwood, ambergris</p>
+          <div class="buy"><span class="price">$275</span><a href="#shop">Add to cart</a></div></div>
+      </article>
+
+      <article class="card" data-s="aquatic" data-g="women">
+        <div class="stage" style="--bg:radial-gradient(circle at 50% 60%,#3f7a86,#12262d)"><div class="box" style="--bx:#2f6672"></div>
+          <div class="bottle wide" style="--c:#a6dce0"><div class="cap"></div><div class="neck"></div><div class="glass"></div><div class="lbl">Perle<br>d’Écume</div></div></div>
+        <div class="info"><span class="kind">Aquatic for women</span><h3>Perle d’Écume</h3>
+          <p class="desc">Sea foam and white flowers. Dewy, weightless and calm, with a pearly musk that lingers softly.</p>
+          <p class="notes"><b>Top</b>Water lily, pear<b>Heart</b>Sea orchid, neroli<b>Base</b>Pearl musk, driftwood</p>
+          <div class="buy"><span class="price">$265</span><a href="#shop">Add to cart</a></div></div>
+      </article>
+
+    </div>
+  </div>
+  <footer>Maison Aurelle, eaux de parfum from Grasse, France.</footer>
+</div>
+
+</body>
+</html>
